@@ -29,12 +29,18 @@ jobs:
                   node-version: 24
                   cache: pnpm
 
+            - uses: actions/configure-pages@v6
+              id: pages
+
             - run: pnpm install --frozen-lockfile
+
             - run: pnpm build
+              env:
+                  BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
             - uses: actions/upload-pages-artifact@v3
               with:
-                  path: build
+                  path: build/
 
             - uses: actions/deploy-pages@v4
               id: deployment
