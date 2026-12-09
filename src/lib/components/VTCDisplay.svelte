@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { VTC } from '#lib/timescale.ts';
-    import Decimal from 'decimal.js';
+    import { VTC } from "#lib/timescale.ts";
+    import Decimal from "decimal.js";
 
     function emu() {
-        console.log('smile');
+        console.log("smile");
     }
     // :3c
     // :3c!!
@@ -11,7 +11,7 @@
     let decimalPlaces = $state(6);
 
     let wholePart = $state(0);
-    let fracPart = $state('0');
+    let fracPart = $state("0");
 
     let baseHue = $state(0);
     let vividHue = $state(0);
@@ -23,7 +23,7 @@
     // let it goo
     let frozen = $state(false);
 
-    const ε = new Decimal('0.0001'); // ts is truly a wacle moment from lan lan man
+    const ε = new Decimal("0.0001"); // ts is truly a wacle moment from lan lan man
     const freezeDurationMs = 5000;
 
     function update() {
@@ -41,7 +41,7 @@
         wholePart = vtc.floor().toNumber();
         fracPart = Number(vtc.mod(1).toFixed(decimalPlaces).slice(2))
             .toString()
-            .padStart(decimalPlaces, '0');
+            .padStart(decimalPlaces, "0");
 
         baseHue = (360 * Number(fracPart)) / 10 ** decimalPlaces; // ok floating point you win, happy now
 
@@ -101,15 +101,15 @@
 
 <svelte:window
     onkeydown={(event) => {
-        if (event.code === 'ArrowLeft') precision.decrease();
-        if (event.code === 'ArrowRight') precision.increase();
+        if (event.code === "ArrowLeft") precision.decrease();
+        if (event.code === "ArrowRight") precision.increase();
 
-        if (event.code === 'ArrowUp') updateInterval.decrease();
-        if (event.code === 'ArrowDown') updateInterval.increase();
+        if (event.code === "ArrowUp") updateInterval.decrease();
+        if (event.code === "ArrowDown") updateInterval.increase();
 
         // P is for peam
         // keep this for now it's for testing purposes
-        if (event.code === 'KeyP') {
+        if (event.code === "KeyP") {
             freeze(freezeDurationMs);
         }
     }}
@@ -145,15 +145,19 @@
     <p class="description">
         Click to switch between styles.<br />
 
-        Use <button onclick={precision.decrease}>left</button>/<button onclick={precision.increase}
-            >right</button
+        Use <button onclick={precision.decrease}>left</button>/<button
+            onclick={precision.increase}
         >
+            right
+        </button>
 
         arrow keys to change precision. ({decimalPlaces} DP)<br />
 
         Use <button onclick={updateInterval.decrease}>up</button>/<button
-            onclick={updateInterval.increase}>down</button
+            onclick={updateInterval.increase}
         >
+            down
+        </button>
         arrow keys to change update rate. ({updateIntervalMs}ms)<br />
         <a href="/vtc">What is this?</a>
     </p>
@@ -164,6 +168,9 @@
         position: relative;
         overflow: hidden;
         text-align: center;
+        font-family: "VCR OSD Mono";
+        line-height: 1.3;
+        font-size: 0.8rem;
 
         color: white;
         gap: 0;

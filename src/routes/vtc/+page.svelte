@@ -1,7 +1,7 @@
 <script lang="ts">
-    import FooterPanel from '#lib/components/FooterPanel.svelte';
-    import Header from '#lib/components/Header.svelte';
-    import VTCDisplay from '#lib/components/VTCDisplay.svelte';
+    import FooterPanel from "#lib/components/FooterPanel.svelte";
+    import Header from "#lib/components/Header.svelte";
+    import VTCDisplay from "#lib/components/VTCDisplay.svelte";
 
     let clickCount = $state(0);
     const revealAt = 10;
@@ -19,26 +19,30 @@
     <h1>Void Time Cycles</h1>
 
     <p>
-        <strong>VTC is a unit and a measure of time</strong> such that 1 VTC is 30 minutes and 50 seconds
-        long. VTC 0 is the beginning of 2000 at UTC+0.
+        <strong>VTC is a unit and a measure of time</strong> such that 1 VTC is 30
+        minutes and 50 seconds long. VTC 0 is the beginning of 2000 at UTC+0.
     </p>
 
     <p>
         warning: the <em>actual</em> definition contains spoilers for the
         <i>PHENOMENAL</i> game
-        <span class="vivid-stasis"
-            ><a
+        <span class="vivid-stasis">
+            <a
                 class="vivid"
                 href="https://www.hajimeli.net/vividstasis"
                 target="_blank"
-                rel="noopener noreferrer">vivid</a
-            >/<a
+                rel="noopener noreferrer"
+            >
+                vivid
+            </a>/<a
                 class="stasis"
                 href="https://store.steampowered.com/app/2093940/vividstasis/"
                 target="_blank"
-                rel="noopener noreferrer">stasis</a
-            ></span
-        >.
+                rel="noopener noreferrer"
+            >
+                stasis
+            </a>
+        </span>.
     </p>
 
     <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -51,14 +55,16 @@
         }}
     >
         <div class="content">
-            In vivid/stasis lore, the VTC is the only measure of time in the True Void. 2000 was the
-            exact time the world split into 1028 separate universes. In-game, an item called the
-            Void Lens, which is used to access the True Void, changes positions every VTC.
+            In vivid/stasis lore, the VTC is the only measure of time in the
+            True Void. 2000 was the exact time the world split into 1028
+            separate universes. In-game, an item called the Void Lens, which is
+            used to access the True Void, changes positions every VTC.
         </div>
 
         {#if clickCount < revealAt}
             <div class="spoiler-overlay">
-                [Click {revealAt - clickCount} more times to reveal!]
+                [Click {revealAt - clickCount} more time(s) to reveal!]
+                {#if revealAt - clickCount <= 1}<br />There's no going back.{/if}
             </div>
         {/if}
     </div>
