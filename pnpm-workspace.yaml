@@ -1,4 +1,7 @@
 allowBuilds:
   esbuild: true
 overrides:
+  '@sveltejs/adapter-static@>=4.0.0-next.0 <4.0.1': ^4.0.1
+  '@sveltejs/kit@>=2.42.0 <=3.1.0': ^3.1.1
+  vite@>=8.3.0 <8.3.7: ^8.3.7
   vite@>=8.3.0 <=8.3.2: ^8.3.3
